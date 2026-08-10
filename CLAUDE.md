@@ -9,6 +9,11 @@ This file distills how I write and review design documents. When you help me on 
 - Use contractions where appropriate.
 - Vary sentence length; don't write everything at the same cadence.
 - No corporate jargon, no buzzwords, no hype words ("seamless", "robust", "leverage", "utilize", "powerful", "best-in-class").
+- Never use em-dashes (—) or en-dashes (–) in prose, code comments, or commit messages. Rewrite with a comma, a colon, parentheses, or two sentences. This applies everywhere, not just design docs.
+- Don't use clever metaphor names or slang for technical components (e.g. "gate"). Name things in plain SDE language for what they do ("limiter", "poller", "queue").
+- Name the thing; don't lean on vague pronouns. Prefer repeating the noun over "It", "This", "That", "They", "these", "those". Restructure the sentence so no back-reference is needed rather than inserting a pronoun. A sentence should not start with "It" or "This" pointing back at a whole previous sentence. Bare "This"/"These" as a subject ("This means", "These provide") is the tell to rewrite.
+- Use simple words. Banned as prose: "projection"/"projections", "resides", "land"/"lands"/"landing" as a verb, "leverage", "utilize". Say "is stored", "is in", "goes into", "is written to", "a copy". Proper names stay.
+- In markdown, use proper markdown: link issues and PRs as real links (e.g. `[ClickHouse#81541](https://github.com/ClickHouse/ClickHouse/issues/81541)`), and wrap identifiers, error codes, flags, and constants in backticks (e.g. `MEMORY_LIMIT_EXCEEDED`).
 - Avoid the word "comprehensive". Prefer "detailed", "thorough", "complete", "full".
 - Don't use filler phrases like "it's worth noting", "it's important to note", "in essence", "fundamentally", "at its core".
 - Skip unnecessary qualifiers like "simply", "just", "easily", "clearly", "obviously".
@@ -29,6 +34,7 @@ This file distills how I write and review design documents. When you help me on 
 These patterns read as AI-generated. Don't use them:
 
 - Three-bullet enumerations of system properties.
+- Flat definitional openers: "`X` defines what Y emits", "The package holds Z", "X is a Y that does Z" as the first sentence of a doc or section. Open by telling the story instead: name the actors and what they do, then motivate why the work exists before the how.
 - "X is not Y; it is Z." constructions used as rhetorical contrast.
 - Sentences that say what something is not before saying what it is.
 - Trailing summary sentences after a section that just restate it.
@@ -47,13 +53,12 @@ These patterns read as AI-generated. Don't use them:
 
 ## Diagrams
 
-- Architecture diagrams in DrawIO XML (`.drawio`), stored as separate files.
-- Don't embed ASCII art for architecture in markdown.
-- Reference the diagram by filename in the doc; one short caption.
+- Add an ASCII diagram for any non-trivial control or data flow, in both the code (module doc comment) and the design doc.
+- Keep the diagram close to the prose it illustrates; one short caption.
 
 ## Iteration discipline
 
-- Don't leave conversation residue. If a paragraph reads like a record of edits, rewrite it from scratch as if you'd always known the answer.
+- Don't leave conversation residue anywhere: docs, code comments, commit messages, review descriptions. Phrases like "we do not try to X anyway", "instead of Y", or anything that only makes sense as a reply to a prior turn are leftovers. Write each line as a standalone statement of how the system works, as if you'd always known the answer. When revising, scan the whole change for residue, not just the line being edited.
 - Don't add summary sentences at the end of edits.
 - When asked to rewrite a section, rewrite it; don't patch the old version with hedging language.
 - Don't over-claim. If a property is desired but not yet measured, say "should" or "intended to" rather than asserting it as fact.
